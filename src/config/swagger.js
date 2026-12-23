@@ -15,10 +15,10 @@ const options = {
         description: 'Local Development Server',
       },
       // Nanti setelah deploy ke Vercel, tambahkan URL produksi di sini:
-      // {
-      //   url: 'https://nama-project-kamu.vercel.app',
-      //   description: 'Production Server (Vercel)',
-      // },
+       {
+        url: 'https://0267-nyetor-bank-sampah-pws.vercel.app',
+        description: 'Production Server (Vercel)',
+       },
     ],
     components: {
       securitySchemes: {

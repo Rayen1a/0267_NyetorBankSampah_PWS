@@ -25,3 +25,6 @@ REST API untuk aplikasi Bank Sampah Karang Taruna **Perumahan Mutiara Jaya Regen
    ```bash
    git clone [https://github.com/Rayen1a/0267_NyetorBankSampah_PWS.git](https://github.com/Rayen1a/0267_NyetorBankSampah_PWS.git)
    cd 0267_NyetorBankSampah_PWS
+
+- **Live API (Vercel):** https://0267-nyetor-bank-sampah-pws.vercel.app
+- **Swagger UI:** https://0267-nyetor-bank-sampah-pws.vercel.app/api-docs
