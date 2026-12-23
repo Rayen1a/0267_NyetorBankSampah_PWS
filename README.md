@@ -28,3 +28,4 @@ REST API untuk aplikasi Bank Sampah Karang Taruna **Perumahan Mutiara Jaya Regen
 
 - **Live API (Vercel):** https://0267-nyetor-bank-sampah-pws.vercel.app
 - **Swagger UI:** https://0267-nyetor-bank-sampah-pws.vercel.app/api-docs
+- **ERD & Use Case:** https://drive.google.com/file/d/1BTtFVIso_Jm2zAyifWt3GgwdLYomdVGV/view?usp=sharing
