@@ -147,7 +147,6 @@ const approveDeposit = async (req, res) => {
   const t = await sequelize.transaction();
   try {
     const deposit = await Deposit.findByPk(id, {
-      include: [{ model: TrashCategory, as: 'category', attributes: ['poin_per_kg'] }],
       transaction: t,
       lock: t.LOCK.UPDATE,
     });
@@ -165,7 +164,17 @@ const approveDeposit = async (req, res) => {
       });
     }
 
-    const poinDidapat = Math.round(beratAktual * deposit.category.poin_per_kg);
+    const category = await TrashCategory.findByPk(deposit.category_id, {
+      attributes: ['poin_per_kg'],
+      transaction: t,
+    });
+
+    if (!category) {
+      await t.rollback();
+      return res.status(404).json({ success: false, message: 'Kategori sampah tidak ditemukan.' });
+    }
+
+    const poinDidapat = Math.round(beratAktual * category.poin_per_kg);
 
     await deposit.update(
       {
