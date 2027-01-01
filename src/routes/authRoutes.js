@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { register, login, refresh, getProfile } = require('../controllers/authController');
+const { register, login, refresh, getProfile, updateProfile } = require('../controllers/authController');
 const { verifyToken } = require('../middlewares/authMiddleware');
 
 /**
@@ -111,5 +111,41 @@ router.post('/refresh', refresh);
  *         description: Token tidak valid atau tidak dikirim
  */
 router.get('/profile', verifyToken, getProfile);
+
+// ... route register, login, refresh, get profile yang sudah ada ...
+/**
+ * @swagger
+ * /api/auth/profile:
+ *   put:
+ *     summary: Perbarui profil pengguna yang sedang login
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [nama, blok_rumah, telegram_chat_id]
+ *             properties:
+ *               nama:
+ *                 type: string
+ *                 example: Raihan Alfakhri
+ *               blok_rumah:
+ *                 type: string
+ *                 example: Blok A1 No. 5
+ *               telegram_chat_id:
+ *                 type: string
+ *                 example: "123456789"
+ *     responses:
+ *       200:
+ *         description: Profil berhasil diperbarui
+ *       400:
+ *         description: Input tidak valid
+ *       401:
+ *         description: Token tidak valid atau tidak dikirim
+ */
+router.put('/profile', verifyToken, updateProfile);
 
 module.exports = router;
